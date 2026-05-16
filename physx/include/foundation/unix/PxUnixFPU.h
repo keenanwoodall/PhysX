@@ -47,6 +47,9 @@ PX_INLINE physx::PxSIMDGuard::PxSIMDGuard(bool enable)
 	: mEnabled(enable)
 #endif
 {
+#if PX_ARM || PX_A64
+	PX_UNUSED(enable);
+#endif
 #if !PX_EMSCRIPTEN && (PX_X86 || PX_X64)
 	if(enable)
 	{
